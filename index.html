@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<title>서울스포츠클럽 대회 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#111C2B; --muted:#5D6B7A;
+  --line:#D6DCE3; --cobalt:#1C4FD7; --cobalt-deep:#12328A;
+  --bib:#FFD941; --bib-soft:#FFF4C2;
+  --num:'Chakra Petch',monospace; --body:'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+
+/* ---------- header ---------- */
+header.masthead{background:var(--cobalt-deep);color:#fff;padding:22px 18px 18px}
+.masthead .eyebrow{font-family:var(--num);font-weight:600;font-size:11px;letter-spacing:.14em;color:#9FB6F5;text-transform:uppercase;margin-bottom:8px}
+.masthead h1{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.masthead h1 .club{background:var(--bib);color:var(--ink);padding:1px 8px;border-radius:6px;display:inline-block}
+.masthead .meta{margin-top:10px;font-size:13px;color:#C7D4F3}
+.stats{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;min-width:82px}
+.stat b{display:block;font-family:var(--num);font-weight:700;font-size:20px;line-height:1.1}
+.stat span{font-size:11px;color:#B9C8EE}
+
+/* ---------- filters ---------- */
+.filters{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 0}
+.tabrow{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0 14px 10px}
+.tab{font-family:var(--num);font-weight:600;font-size:12.5px;line-height:1.15;padding:7px 2px 6px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);text-align:center;white-space:nowrap;min-width:0}
+.tab small{display:block;font-family:var(--body);font-weight:500;font-size:9.5px;opacity:.7;margin-top:2px;letter-spacing:0}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (min-width:480px){.tab{font-size:13px;padding:8px 2px 7px}.tab small{font-size:10.5px}}
+/* 선수 필터 (접이식) */
+.whobar{display:flex;align-items:center;gap:8px;padding:0 14px 12px}
+.whotoggle{flex:1;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:9px 13px;text-align:left}
+.whotoggle .lab{color:var(--muted);font-size:12px;flex:0 0 auto}
+.whotoggle .val{font-weight:700}
+.whotoggle .val .b{font-family:var(--num);font-weight:700;font-size:11px;background:var(--ink);color:#fff;border-radius:5px;padding:1px 5px;margin-right:5px}
+.whotoggle .caret{margin-left:auto;color:var(--muted);transition:transform .15s}
+.whotoggle[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.whotoggle.active{border-color:var(--ink);background:var(--bib-soft)}
+.whoclear{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--muted);border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px}
+.whopanel{display:none;padding:0 14px 12px}
+.whopanel.open{display:block}
+.whogrid{display:flex;flex-wrap:wrap;gap:6px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px}
+.whogrid .grp{flex-basis:100%;font-family:var(--num);font-weight:600;font-size:10.5px;letter-spacing:.1em;color:var(--muted);margin:4px 2px 0}
+.chip{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:6px 11px 6px 7px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.chip .b{font-family:var(--num);font-weight:700;font-size:11px;background:var(--ink);color:#fff;border-radius:5px;padding:1px 5px;min-width:24px;text-align:center}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--bib)}
+.chip.all .b{background:var(--cobalt)}
+
+/* ---------- day section ---------- */
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.daytitle{display:flex;align-items:baseline;gap:10px;margin:24px 2px 12px}
+.daytitle:first-child{margin-top:8px}
+.daytitle .d{font-family:var(--num);font-weight:700;font-size:15px;color:var(--cobalt)}
+.daytitle .dt{font-size:14px;font-weight:700}
+.daytitle .cnt{font-size:12px;color:var(--muted);margin-left:auto}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;padding-left:16px}
+.tl::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.tl>*{position:relative;margin-bottom:10px}
+.tl>*::before{content:"";position:absolute;left:-16px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tl>.card::before{background:var(--cobalt);box-shadow:0 0 0 3px #D9E2FB}
+.tl>.mark::before{background:#B6C0CC}
+.tl>.skip{margin-bottom:2px;display:flex;align-items:baseline}.tl>.skip .tm{flex:0 0 46px}.tl>.skip .tx{flex:1;min-width:0}.tl>.skip::before{top:8px;width:6px;height:6px;left:-15px}
+.tl>.skip+:not(.skip){margin-top:8px}
+/* 워밍업/휴식/점심 마커 */
+.mark{display:flex;align-items:center;gap:8px;font-family:var(--num);font-weight:600;font-size:11.5px;letter-spacing:.22em;color:var(--muted);padding:6px 2px}
+.mark::after{content:"";flex:1;border-top:1.5px dashed #C4CCD6}
+.mark.rest{color:#B4632A}
+.mark.rest::before{background:#E8A265}
+.mark.fin{letter-spacing:.06em;font-family:var(--body);font-weight:700;font-size:12.5px;color:var(--cobalt-deep)}
+.mark.fin::before{background:var(--cobalt-deep)}
+/* 건너뛴 경기 */
+.skip{font-size:12px;color:#8A96A3;padding:3px 2px;line-height:1.45}.skip b{color:#7A8591;font-family:var(--num)}.skip .tm{display:inline-block;min-width:44px;font-family:var(--num);font-weight:700;color:#5E6A77;margin-right:4px}
+.hc{font-weight:500;color:var(--muted);font-size:.86em;white-space:nowrap}
+.timechip{display:inline-block;font-family:var(--num);font-weight:700;font-size:11.5px;color:var(--cobalt-deep);background:#E4EBFF;border-radius:5px;padding:1px 6px;margin-right:6px}
+.skip b{font-family:var(--num);font-weight:600;color:#6E7B89}
+/* 명단 미게재 (참고) 경기 */
+.refcard{background:#F4F6F9;border:1.5px dashed #C4CCD6;border-radius:12px;padding:10px 12px;display:flex;gap:11px;align-items:flex-start}
+.refcard::before{background:#C4CCD6}
+.refcard .rno{font-family:var(--num);font-weight:700;font-size:14px;color:var(--cobalt);flex:0 0 auto;border:1.5px dashed #AEB9C6;border-radius:7px;padding:4px 7px;background:#fff}
+.refcard .rt{font-size:13.5px;font-weight:700;line-height:1.35}
+.refcard .rwho{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ---------- event card ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(17,28,43,.05)}
+.card>.head{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.plate{flex:0 0 auto;font-family:var(--num);font-weight:700;font-size:19px;line-height:1;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:8px 0;width:52px;text-align:center;box-shadow:2.5px 2.5px 0 var(--bib)}
+.plate small{display:block;font-size:8.5px;font-weight:600;letter-spacing:.12em;color:var(--muted);margin-bottom:3px}
+.head .ttl{font-size:15px;font-weight:700;line-height:1.35}
+.head .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.heat{padding:10px 14px 4px}
+.heat+.heat{border-top:1px dashed var(--line)}
+.heat .hlabel{display:inline-block;font-family:var(--num);font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--cobalt);border:1.5px solid var(--cobalt);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin-bottom:10px}
+td{padding:6px 4px;font-size:14px;vertical-align:middle;border-top:1px solid #EEF1F5}
+tr:first-child td{border-top:none}
+td.bib{width:44px}
+td.bib .n{display:inline-block;font-family:var(--num);font-weight:700;font-size:13px;border:1.5px solid var(--line);border-radius:6px;background:#fff;min-width:34px;text-align:center;padding:2px 0;color:var(--muted)}
+td.nm{font-weight:500}
+td.tm{color:var(--muted);font-size:13px}
+td.gr{width:40px;text-align:right;font-family:var(--num);font-weight:600;font-size:12px;color:var(--muted)}
+tr.me{background:var(--bib-soft)}
+tr.me td{border-top-color:#F2E3A0}
+tr.me td.bib .n{background:var(--bib);border-color:var(--ink);color:var(--ink)}
+tr.me td.nm{font-weight:700}
+tr.me.wd{background:#F4F5F7}tr.me.wd td.bib .n{background:#E6E9ED;border-color:#C9CFD6;color:#7A8591}
+tr.wd td.nm,tr.wd td.tm{text-decoration:line-through;color:#9AA4AF}tr.wd td.bib .n{opacity:.45}tr.wd td.nm{font-weight:400}
+.wdtag{font-size:10px;font-weight:700;color:#fff;background:#C0392B;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px;text-decoration:none;display:inline-block}
+.rteam.wdteam{background:#F4F5F7;border-color:var(--line)}.rteam.wdteam .rn{text-decoration:line-through;color:#9AA4AF}
+.changes{margin:0 14px 12px;padding:10px 12px;border-radius:12px;background:#FFF4F2;border:1px solid #F3C9C2;font-size:12.5px;line-height:1.6;color:#7A2A20}.changes b{color:#C0392B}
+tr.me td.nm .tag{font-size:10px;font-weight:700;color:var(--cobalt-deep);background:#E4EBFF;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+/* relay */
+.rteam{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px}
+.rteam.me{background:var(--bib-soft);border-color:#E7CE58}
+.rteam .rt2{display:flex;align-items:baseline;gap:8px}
+.rteam .rt2 .rg{font-family:var(--num);font-weight:700;font-size:12px;color:var(--muted)}
+.rteam .rt2 .rn{font-weight:700;font-size:14px}
+.rteam .rt2 .rb{margin-left:auto;font-family:var(--num);font-size:11.5px;color:var(--muted)}
+.rteam table{margin:8px 0 2px}
+
+.links{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.links[hidden]{display:none}
+@media (min-width:760px){.links{padding-left:calc(50% - 366px);padding-right:calc(50% - 366px)}}
+.links a{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.links a.yt{background:#E62117;border-color:#E62117;color:#fff}
+.links a.go{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.empty{padding:40px 10px;text-align:center;color:var(--muted);font-size:14px}
+footer.note{max-width:760px;margin:0 auto;padding:0 16px 46px;font-size:12px;color:var(--muted);line-height:1.7}
+footer.note b{color:var(--ink)}
+footer.note summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0;list-style:none}
+footer.note summary::-webkit-details-marker{display:none}
+footer.note summary::before{content:"▸ "}footer.note details[open] summary::before{content:"▾ "}
+body.haslinks{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:640px){.masthead h1{font-size:28px}}
+/* ===== 통합판 추가 스타일 ===== */
+.tabrow{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow .tab{flex:1 0 64px}
+.tabrow[hidden]{display:none}
+/* 대회 선택 */
+.compbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.compbar a.home{flex:0 0 auto;color:#C7D4F3;text-decoration:none;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:6px 10px}
+.compbar select{flex:1;min-width:0;font:inherit;font-size:13px;font-weight:500;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:6px 8px}
+.compbar select option{color:var(--ink)}
+.complist{display:flex;flex-direction:column;gap:10px}
+.complist .yr{font-family:var(--num);font-weight:700;font-size:13px;color:var(--cobalt);margin:14px 2px 0}
+.complist .yr:first-child{margin-top:0}
+.comp{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(17,28,43,.05)}
+.comp .cd{flex:0 0 auto;width:56px;text-align:center;font-family:var(--num);font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:6px 0;line-height:1.1;box-shadow:2.5px 2.5px 0 var(--bib)}
+.comp .cd b{display:block;font-size:19px}.comp .cd small{font-size:10px;color:var(--muted)}
+.comp .ct{font-size:14.5px;font-weight:700;line-height:1.35}
+.comp .cs{font-size:12px;color:var(--muted);margin-top:3px}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.badge.live{background:#C0392B;color:#fff}.badge.soon{background:var(--bib);color:var(--ink)}.badge.done{background:#E6E9ED;color:var(--muted)}
+.comp.live{border-color:#E7CE58;background:var(--bib-soft)}
+/* 보기 방식 (종목별/일정별) */
+.viewToggle{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:3px;margin:0 14px 12px}
+.viewToggle[hidden]{display:none}
+.vtbtn{font-size:13.5px;font-weight:600;padding:9px 6px;border-radius:9px;color:var(--muted);text-align:center}
+.vtbtn[aria-pressed="true"]{background:linear-gradient(135deg,var(--cobalt),var(--cobalt-deep));color:#fff}
+.jumpnav{display:flex;flex-direction:column;gap:8px}
+.jumpgrp{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.jumpgrp .jhead{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;text-align:left}
+.jumpgrp .jhead .jttl{font-size:14.5px;font-weight:700}
+.jumpgrp .jhead .jcnt{font-size:11.5px;color:var(--muted);margin-top:1px}
+.jumpgrp .jhead .jcaret{margin-left:auto;color:var(--muted);transition:transform .15s;flex:0 0 auto}
+.jumpgrp[aria-expanded="true"] .jcaret{transform:rotate(180deg)}
+.jumpgrp .jbody{display:none;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+.jumpgrp[aria-expanded="true"] .jbody{display:grid}
+.jumpitem{font-size:12.5px;font-weight:500;text-align:center;padding:10px 6px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);line-height:1.3}
+.jumpitem .jno{display:block;font-family:var(--num);font-weight:700;font-size:10.5px;color:var(--cobalt);margin-bottom:2px}
+.jumpitem.me{border-color:var(--bib);background:var(--bib-soft)}
+.jumpitem.me .jno{color:var(--cobalt-deep)}
+@keyframes flashHit{0%{box-shadow:0 0 0 4px var(--bib)}100%{box-shadow:0 0 0 0 rgba(255,217,65,0)}}
+.flash{animation:flashHit 1.1s ease-out}
+/* 접힌 카드 (클럽 선수 없는 경기) */
+.tl>.card.mini::before{background:#B6C0CC;box-shadow:none}
+.card.mini{box-shadow:none}
+.card.mini>.head{padding:10px 14px;border-bottom:none}
+.card.mini .plate{background:var(--bg);border-color:var(--line);box-shadow:none;color:var(--muted);width:44px;padding:6px 0}
+.card.mini .plate small{color:#9AA6B2}
+.card.mini .ttl{font-size:13.5px;font-weight:600;color:var(--muted)}
+.card.mini .sub{color:#9AA6B2}
+/* 블록 시각 칩 (블록 내 순서가 있는 일정표) */
+.tchip{flex:0 0 auto;margin-left:auto;text-align:center;background:var(--bib);border:1.5px solid var(--cobalt);border-radius:9px;padding:5px 8px;line-height:1.15}
+.tchip b{display:block;font-family:var(--num);font-weight:700;font-size:15px;color:var(--cobalt-deep)}
+.tchip span{display:block;font-size:9.5px;font-weight:600;color:var(--muted);margin-top:1px}
+.refcard .rtime{margin-left:auto;flex:0 0 auto;font-family:var(--num);font-weight:700;font-size:13px;color:var(--cobalt-deep)}
+.skip .t{font-family:var(--num);font-weight:600;color:#6E7B89}
+.loading{padding:60px 10px;text-align:center;color:var(--muted)}
+.compbar[hidden]{display:none}
+.whobar[hidden]{display:none}
+@media (min-width:790px){.filters>*{max-width:760px;margin-left:auto!important;margin-right:auto!important}.masthead>*{max-width:760px;margin-left:auto;margin-right:auto}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="compbar" id="compbar" hidden>
+    <a class="home" href="#/">← 전체 대회</a>
+    <select id="compSel" aria-label="대회 선택"></select>
+  </div>
+  <div class="eyebrow" id="eyebrow">SEOUL SPORTS CLUB</div>
+  <h1><span class="club">서울스포츠클럽</span> <span id="h1txt">대회 출전 안내</span></h1>
+  <div class="meta" id="meta"></div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="filters" id="filters" hidden>
+  <div class="tabrow" id="dayTabs" role="group" aria-label="일차 선택"></div>
+  <div class="viewToggle" id="viewToggle" role="group" aria-label="보기 방식" hidden>
+    <button class="vtbtn" data-view="cat">대회 종목별 보기</button>
+    <button class="vtbtn" data-view="sch">대회 일정별 보기</button>
+  </div>
+  <div class="whobar">
+    <button class="whotoggle" id="whoToggle" aria-expanded="false" aria-controls="whoPanel">
+      <span class="lab">선수 필터</span><span class="val" id="whoVal">전체 선수</span><span class="caret">▾</span>
+    </button>
+    <button class="whoclear" id="whoClear" hidden>해제</button>
+  </div>
+  <div class="whopanel" id="whoPanel"><div class="whogrid" id="whoGrid"></div></div>
+</div>
+
+<div class="changes" id="changes" hidden></div>
+<main id="app"><div class="loading">불러오는 중…</div></main>
+<footer class="note" id="note" hidden><details><summary>참고 사항 보기</summary><div id="noteBody"></div></details></footer>
+<nav class="links" id="links" hidden></nav>
+
+<script>
+/* 서울스포츠클럽 대회 안내 (통합판)
+   - 대회 목록: data/competitions.json, 대회별 데이터: data/<id>.json (형식은 SCHEMA.md)
+   - 주소: #/ (대회 목록), #/<id>?d=<일차>&p=<선수>&v=cat (대회) */
+"use strict";
+const $ = id => document.getElementById(id);
+const WD_KO = ["일","월","화","수","목","금","토"];
+const kstToday = () => new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+const fetchJSON = async url => { const r = await fetch(url, {cache:"no-store"}); if (!r.ok) throw new Error(url + " " + r.status); return r.text(); };
+
+let INDEX = null;           // competitions.json
+let C = null, CRAW = "";    // 현재 대회 데이터와 원문
+const state = { id:null, day:null, who:"", view:"sch", panel:false };
+const jumpOpen = {};
+
+/* ---------- 라우팅 ---------- */
+function parseHash(){
+  const h = location.hash.replace(/^#\/?/, "");
+  const [p, q] = h.split("?");
+  const qs = new URLSearchParams(q || "");
+  return { id: p.split("/")[0] || null, d: qs.get("d"), p: qs.get("p") || "", v: qs.get("v") || "" };
+}
+function writeHash(){
+  const qs = new URLSearchParams();
+  if (state.day != null && state.day !== defaultDay()) qs.set("d", state.day);
+  if (state.who) qs.set("p", state.who);
+  if (state.view === "cat") qs.set("v", "cat");
+  const s = qs.toString();
+  history.replaceState(null, "", `#/${state.id}${s ? "?" + s : ""}`);
+}
+async function route(){
+  if (!INDEX) INDEX = JSON.parse(await fetchJSON("data/competitions.json"));
+  let { id, d, p, v } = parseHash();
+  if (id && INDEX.aliases && INDEX.aliases[id]) id = INDEX.aliases[id];
+  if (!id && !location.hash){                 // 첫 방문: 진행 중인 대회가 있으면 바로 연다
+    const live = INDEX.competitions.find(c => statusOf(c).k === "live");
+    if (live) id = live.id;
+  }
+  if (!id || !INDEX.competitions.some(c => c.id === id)) return renderHome();
+  if (id !== state.id || !C){
+    CRAW = await fetchJSON(`data/${id}.json`); C = JSON.parse(CRAW);
+    state.id = id; prepare();
+  }
+  state.day = d != null && (+d === 0 ? C.display.allTab : C.days.some(x => x.d === +d)) ? +d : defaultDay();
+  state.who = p && C.members.some(m => memberKey(m) === p) ? p : "";
+  state.view = v === "cat" && C.categories ? "cat" : "sch";
+  state.panel = false;
+  renderComp();
+}
+window.addEventListener("hashchange", () => route().catch(fail));
+// 탭을 다시 볼 때 데이터가 바뀌었으면 다시 그린다 (대회 중 정정 반영)
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden || !state.id || !C) return;
+  try { const t = await fetchJSON(`data/${state.id}.json`); if (t !== CRAW){ CRAW = t; C = JSON.parse(t); prepare(); renderComp(); } } catch(e){}
+});
+function fail(e){ $("app").innerHTML = `<div class="empty">데이터를 불러오지 못했습니다.<br>${e.message}</div>`; }
+
+/* ---------- 대회 목록 ---------- */
+function statusOf(c){
+  const t = kstToday();
+  if (t < c.start){ const n = Math.round((Date.parse(c.start) - Date.parse(t)) / 864e5); return { k:"soon", txt:`D-${n}` }; }
+  if (t > c.end) return { k:"done", txt:"종료" };
+  return { k:"live", txt:"진행 중" };
+}
+const md = iso => { const [y,m,d] = iso.split("-").map(Number); return { m, d, wd: WD_KO[new Date(Date.UTC(y,m-1,d)).getUTCDay()] }; };
+const rangeTxt = c => { const a = md(c.start), b = md(c.end);
+  return c.start === c.end ? `${a.m}월 ${a.d}일(${a.wd})` : `${a.m}월 ${a.d}일(${a.wd}) ~ ${a.m===b.m?"":b.m+"월 "}${b.d}일(${b.wd})`; };
+
+function renderHome(){
+  state.id = null; C = null;
+  document.title = "서울스포츠클럽 대회 안내";
+  $("compbar").hidden = true; $("filters").hidden = true; $("note").hidden = true; $("changes").hidden = true;
+  $("links").hidden = true; document.body.classList.remove("haslinks");
+  $("eyebrow").textContent = "SEOUL SPORTS CLUB · 대회 목록";
+  $("h1txt").textContent = "대회 출전 안내";
+  $("meta").textContent = "대회를 고르면 일차별 출전 경기와 같은 조 선수를 볼 수 있습니다.";
+  const comps = INDEX.competitions;
+  $("stats").innerHTML = [[comps.length,"대회"], [comps.filter(c => statusOf(c).k !== "done").length,"예정·진행"]]
+    .map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  let html = `<div class="complist">`, yr = "";
+  comps.forEach(c => {
+    const y = c.start.slice(0,4); if (y !== yr){ yr = y; html += `<div class="yr">${y}</div>`; }
+    const s = statusOf(c), a = md(c.start);
+    html += `<a class="comp ${s.k}" href="#/${c.id}"><div class="cd"><b>${a.m}.${a.d}</b><small>${a.wd}${c.days > 1 ? ` · ${c.days}일` : ""}</small></div>
+      <div><div class="ct">${c.title}</div><div class="cs"><span class="badge ${s.k}">${s.txt}</span>${rangeTxt(c)} · 선수 ${c.members}명 · ${c.events}경기</div></div></a>`;
+  });
+  if (!comps.length) html += `<div class="empty">지금은 안내 중인 대회가 없습니다.<br>다음 대회 조편성이 나오면 이곳에 올라옵니다.</div>`;
+  $("app").innerHTML = html + `</div>`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 대회 데이터 준비 ---------- */
+let DAY = {}, EXTRA = new Set(), WD = {}, DUP = {};
+function prepare(){
+  DAY = Object.fromEntries(C.days.map(d => [d.d, d]));
+  EXTRA = new Set((C.extra || []).map(([n,t]) => n + "|" + t));
+  WD = C.withdrawn || {};
+  DUP = {}; C.members.forEach(m => DUP[m.name] = (DUP[m.name] || 0) + 1);
+  C.display = Object.assign({ others:"range", allTab:false }, C.display || {});
+}
+const isClub = (name, team) => team === C.club || EXTRA.has(name + "|" + team);
+const isWD = (ev, name) => (WD[ev.day + "-" + ev.no] || []).includes(name);
+// 선수 식별 키: 이름 (동명이인만 배번:이름)
+const memberKey = m => DUP[m.name] > 1 ? `${m.bib}:${m.name}` : m.name;
+const rowKey = (bib, name) => DUP[name] > 1 ? `${bib}:${name}` : name;
+function defaultDay(){
+  const t = kstToday(), hit = C.days.find(d => d.date === t);
+  if (hit) return hit.d;
+  if (C.display.allTab) return 0;
+  return t < C.days[0].date ? C.days[0].d : C.days[C.days.length-1].d;
+}
+const tabSub = d => { const x = md(d.date); return `${x.m}/${x.d} ${x.wd}`; };
+const gradeLabel = (evName, g) => g == null ? "" : evName.includes("중등부") ? "중" + g : evName.includes("고등부") ? "고" + g : "초" + g;
+const SC = (d, no) => ((C.sched || {})[String(d)] || {})[String(no)] || null;
+
+/* ---------- 대회 화면 ---------- */
+function renderComp(){
+  document.title = `${C.title} · 서울스포츠클럽`;
+  $("compbar").hidden = false;
+  $("compSel").innerHTML = INDEX.competitions.map(c => { const a = md(c.start);
+    return `<option value="${c.id}" ${c.id===C.id?"selected":""}>${c.start.slice(2,4)}.${a.m}.${a.d} · ${c.title}</option>`; }).join("");
+  $("eyebrow").textContent = C.title;
+  $("h1txt").textContent = "출전 경기 안내";
+  $("meta").textContent = C.period || "";
+  let apps = 0;
+  C.events.forEach(ev => ev.heats.forEach(([, rows]) => {
+    if (ev.type === "ind") rows.forEach(r => { if (isClub(r[1], r[3]) && !isWD(ev, r[1])) apps++; });
+    else rows.forEach(t => (t[3]||[]).forEach(m => { if (isClub(m[1], m[2]) && !isWD(ev, m[1])) apps++; }));
+  }));
+  $("stats").innerHTML = [[C.members.length,"출전 선수"], [apps,"총 출전 건수"], [C.events.length,"명단 확정 경기"], [C.refs.length,"진출 대기 경기"]]
+    .filter(([b], i) => i < 3 || b > 0).map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  const ch = C.changes || [];
+  $("changes").innerHTML = ch.map(x => `<div>${x}</div>`).join(""); $("changes").hidden = !ch.length;
+  $("noteBody").innerHTML = C.notes || ""; $("note").hidden = !C.notes;
+  $("filters").hidden = false;
+  renderTabs(); renderWho(); renderApp();
+}
+$("compSel").onchange = e => { location.hash = `#/${e.target.value}`; };
+
+function renderTabs(){
+  const el = $("dayTabs");
+  const tabs = (C.display.allTab ? [[0,"전체","일정"]] : []).concat(C.days.map(d => [d.d, d.tab, tabSub(d)]));
+  el.hidden = tabs.length < 2 || state.view === "cat";
+  el.innerHTML = tabs.map(([d,l,s]) => `<button class="tab" data-d="${d}" aria-pressed="${state.day===d}">${l}<small>${s}</small></button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { state.day = +b.dataset.d; writeHash(); renderTabs(); renderApp(); });
+  document.querySelector(".whobar").hidden = state.view === "cat";
+  if (state.view === "cat") $("whoPanel").classList.remove("open");
+  const vt = $("viewToggle"); vt.hidden = !C.categories;
+  vt.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.view === state.view));
+    b.onclick = () => { state.view = b.dataset.view; writeHash(); renderTabs(); renderApp(); }; });
+}
+
+function renderWho(){
+  const val = $("whoVal"), clear = $("whoClear"), toggle = $("whoToggle");
+  const m = state.who && C.members.find(m => memberKey(m) === state.who);
+  if (m){ val.innerHTML = `<span class="b">${m.bib}</span>${m.name}`; toggle.classList.add("active"); clear.hidden = false; }
+  else { val.textContent = "전체 선수"; toggle.classList.remove("active"); clear.hidden = true; }
+  toggle.setAttribute("aria-expanded", String(state.panel));
+  $("whoPanel").classList.toggle("open", state.panel);
+  const groups = {};
+  C.members.forEach(m => (groups[m.div] = groups[m.div] || []).push(m));
+  let html = `<button class="chip all" data-w="" aria-pressed="${state.who===""}"><span class="b">ALL</span>전체 선수</button>`;
+  Object.entries(groups).forEach(([div, ms]) => {
+    html += `<span class="grp">${div}</span>` + ms.map(m =>
+      `<button class="chip" data-w="${memberKey(m)}" aria-pressed="${state.who===memberKey(m)}"><span class="b">${m.bib}</span>${m.name}</button>`).join("");
+  });
+  $("whoGrid").innerHTML = html;
+  $("whoGrid").querySelectorAll("button").forEach(b => b.onclick = () => {
+    state.who = b.dataset.w; state.panel = false; writeHash(); renderWho(); renderApp(); });
+}
+$("whoToggle").onclick = () => { state.panel = !state.panel; renderWho(); };
+$("whoClear").onclick = () => { state.who = ""; state.panel = false; writeHash(); renderWho(); renderApp(); };
+
+/* ---------- 필터 ---------- */
+function heatHasWho(ev, heat){
+  if (ev.type === "ind") return heat[1].some(r => rowKey(r[0], r[1]) === state.who && isClub(r[1], r[3]));
+  return heat[1].some(t => (t[3]||[]).some(m => rowKey(m[0], m[1]) === state.who && isClub(m[1], m[2])));
+}
+const eventView = ev => state.who ? ev.heats.filter(h => heatHasWho(ev, h)) : ev.heats;
+function relayMembers(r){
+  const ev = r.relayFrom && C.events.find(e => e.no === r.relayFrom);
+  if (!ev) return [];
+  const out = [];
+  ev.heats.forEach(([, rows]) => rows.forEach(t => (t[3]||[]).forEach(m => { if (isClub(m[1], m[2])) out.push(rowKey(m[0], m[1])); })));
+  return out;
+}
+function refVisible(r){
+  if (!state.who) return true;
+  const nm = state.who.replace(/^\d+:/, "");
+  return r.who.includes(nm) || relayMembers(r).includes(state.who);
+}
+
+/* ---------- 조각 ---------- */
+const clubTag = '<span class="tag">' + "서울스포츠클럽" + '</span>';
+function rowHTML(ev, r){
+  const [bib,name,region,team,grade] = r;
+  const me = isClub(name, team), wd = isWD(ev, name);
+  return `<tr class="${me?"me":""} ${wd?"wd":""}"><td class="bib"><span class="n">${bib}</span></td>
+    <td class="nm">${name}${me?clubTag:""}${wd?'<span class="wdtag">기권</span>':""}</td>
+    <td class="tm">${region ? region + " · " : ""}${team}</td><td class="gr">${gradeLabel(ev.name, grade)}</td></tr>`;
+}
+function relayTeamHTML(ev, t){
+  const [region,tname,bibs,resolved] = t, rs = resolved || [];
+  const me = rs.some(m => isClub(m[1], m[2])), allWD = rs.length > 0 && rs.every(m => isWD(ev, m[1]));
+  const inner = rs.length ? `<table>` + rs.map(([bib,name,team,grade]) => { const c = isClub(name, team), w = isWD(ev, name);
+    return `<tr class="${c?"me":""} ${w?"wd":""}"><td class="bib"><span class="n">${bib}</span></td>
+      <td class="nm">${name}${c?clubTag:""}${w?'<span class="wdtag">기권</span>':""}</td><td class="tm">${team}</td><td class="gr">${gradeLabel(ev.name, grade)}</td></tr>`;
+  }).join("") + `</table>` : "";
+  return `<div class="rteam ${me&&!allWD?"me":""} ${allWD?"wdteam":""}"><div class="rt2"><span class="rg">${region}</span><span class="rn">${tname}</span>${allWD?'<span class="wdtag">팀 기권</span>':""}<span class="rb">배번 ${bibs}</span></div>${inner}</div>`;
+}
+// 시간 표시: 블록 내 순서가 있으면 오른쪽 칩, 시작 시각만 있으면 인라인 칩
+function timeInline(d, no){ const s = SC(d, no); return s && s.t && !s.of ? `<span class="timechip">${s.t}</span>` : ""; }
+function timeBlock(d, no){ const s = SC(d, no); if (!s || !s.of) return "";
+  return `<div class="tchip"><b>${s.blk}</b><span>${s.of > 1 ? `${s.of}경기 중 ${s.pos}번째` : "단독"}</span></div>`; }
+const hcTxt = (d, no) => { const s = SC(d, no); return s && s.hc ? ` <span class="hc">(${s.hc})</span>` : ""; };
+const seqTxt = no => { const s = (C.seq || {})[String(no)]; return s ? ` · 조편성 명단 ${s}번` : ""; };
+const dayTxt = d => `${DAY[d].text}${C.days.length > 1 ? " · " + DAY[d].label : ""}`;
+
+function cardHTML(ev){
+  const heats = eventView(ev);
+  if (!heats.length) return "";
+  const body = heats.map(([label, rows]) => `<div class="heat"><span class="hlabel">${label}</span>${
+    ev.type === "ind" ? `<table>${rows.map(r => rowHTML(ev, r)).join("")}</table>` : rows.map(t => relayTeamHTML(ev, t)).join("")}</div>`).join("");
+  return `<article class="card" id="ev${ev.day}-${ev.no}"><div class="head"><div class="plate"><small>경기</small>${ev.no}</div>
+    <div><div class="ttl">${ev.name}${hcTxt(ev.day, ev.no)}</div><div class="sub">${timeInline(ev.day, ev.no)}${dayTxt(ev.day)}${seqTxt(ev.no)}</div></div>
+    ${timeBlock(ev.day, ev.no)}</div>${body}</article>`;
+}
+function refHTML(r){
+  const s = SC(r.day, r.no);
+  return `<div class="refcard"><span class="rno">${r.no}</span>
+    <div><div class="rt">${r.name}${hcTxt(r.day, r.no)}</div><div class="rwho">${timeInline(r.day, r.no)}명단 미게재 · ${r.who}${seqTxt(r.no)}</div></div>
+    ${s && s.of ? `<span class="rtime">${s.blk}</span>` : ""}</div>`;
+}
+function miniHTML(d, no){
+  const s = SC(d, no) || {}, ev = C.events.find(e => e.day === d && String(e.no) === String(no));
+  const name = s.n || (ev && ev.name) || `경기 ${no}`;
+  return `<article class="card mini" id="ev${d}-${no}"><div class="head"><div class="plate"><small>경기</small>${no}</div>
+    <div><div class="ttl">${name}</div><div class="sub">${s.hc || "조편성 없음"}${s.t ? " · " + s.t : ""}</div></div></div></article>`;
+}
+function skipHTML(d, buf){
+  if (!buf.length) return "";
+  if (C.display.others === "lines") return buf.map(v => { const s = SC(d, v);
+    return `<div class="skip"><span class="tm">${s && s.t ? s.t : ""}</span><span class="tx">경기 <b>${v}</b> ${s && s.n ? s.n : ""}${s && s.hc ? ` (${s.hc})` : ""}</span></div>`; }).join("");
+  const label = buf.length === 1 ? `경기 <b>${buf[0]}</b> 진행` : `경기 <b>${buf[0]}~${buf[buf.length-1]}</b> 진행 · ${buf.length}경기`;
+  const s = SC(d, buf[0]);
+  return `<div class="skip">${label}${s && (s.blk || s.t) ? ` · <span class="t">${s.blk || s.t}</span>` : ""}</div>`;
+}
+const MARK_TXT = { "워밍업":"워 밍 업", "휴식":"휴 식", "개회식":"개 회 식" };
+function markHTML(d, v){
+  const txt = MARK_TXT[v] || (v.startsWith("점심시간") ? v.replace("점심시간", "점 심 시 간") : v);
+  const mt = ((C.markerTimes || {})[String(d)] || {})[v];
+  return `<div class="mark ${v === "워밍업" ? "" : "rest"}">${txt}${mt ? ` · ${mt}` : ""}</div>`;
+}
+
+/* ---------- 일차 타임라인 ---------- */
+function dayHTML(d){
+  const evByNo = {}, refByNo = {};
+  C.events.filter(e => e.day === d).forEach(e => evByNo[String(e.no)] = e);
+  C.refs.filter(r => r.day === d).forEach(r => refByNo[String(r.no)] = r);
+  const mini = C.display.others === "mini";
+  let out = [], buf = [], cardCnt = 0, refCnt = 0;
+  const flush = () => { if (buf.length){ out.push(skipHTML(d, buf)); buf = []; } };
+  (C.program[String(d)] || []).forEach(([t, v]) => {
+    if (t === "m"){ flush(); out.push(markHTML(d, v)); return; }
+    if (t === "end"){ flush(); out.push(`<div class="mark fin">${v}</div>`); return; }
+    const ev = evByNo[v], ref = refByNo[v];
+    const card = ev ? cardHTML(ev) : "";
+    if (card){ flush(); out.push(card); cardCnt++; }
+    else if (ref && refVisible(ref)){ flush(); out.push(refHTML(ref)); refCnt++; }
+    else if (mini) out.push(miniHTML(d, v));
+    else buf.push(v);
+  });
+  flush();
+  return { html: out.join(""), cardCnt, refCnt };
+}
+function categoryHTML(){
+  const clubNos = new Set(C.events.map(e => e.no));
+  return `<div class="jumpnav">` + C.categories.map(cat => {
+    const open = !!jumpOpen[cat.label], clubCnt = cat.nos.filter(no => clubNos.has(no)).length;
+    const items = cat.nos.map(no => { const me = clubNos.has(no), d = (C.events.find(e => e.no === no) || {}).day || C.days[0].d;
+      const name = (SC(d, no) || {}).n || `경기 ${no}`;
+      return `<button class="jumpitem${me ? " me" : ""}" data-jump="${d}-${no}"><span class="jno">경기 ${no}${me ? " · 클럽" : ""}</span>${name}</button>`; }).join("");
+    return `<div class="jumpgrp" aria-expanded="${open}"><button class="jhead" data-grp="${cat.label}">
+      <div><div class="jttl">${cat.label}</div><div class="jcnt">전체 ${cat.nos.length}종목 중 <b>${clubCnt}종목</b> 출전</div></div><span class="jcaret">▾</span></button>
+      <div class="jbody">${items}</div></div>`;
+  }).join("") + `</div>`;
+}
+
+function renderApp(){
+  const app = $("app");
+  if (state.view === "cat"){
+    app.innerHTML = categoryHTML();
+    app.querySelectorAll(".jhead").forEach(b => b.onclick = () => { jumpOpen[b.dataset.grp] = !jumpOpen[b.dataset.grp]; renderApp(); });
+    app.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => {
+      const [d] = b.dataset.jump.split("-");
+      state.view = "sch"; if (state.day !== 0) state.day = +d; state.who = ""; writeHash(); renderTabs(); renderWho(); renderApp();
+      requestAnimationFrame(() => { const el = $("ev" + b.dataset.jump); if (!el) return;
+        el.scrollIntoView({ behavior:"smooth", block:"center" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); });
+    });
+    setLinks(null); return;
+  }
+  const days = state.day === 0 ? C.days.map(x => x.d) : [state.day];
+  let html = "";
+  days.forEach(d => {
+    const { html: body, cardCnt, refCnt } = dayHTML(d);
+    if (state.who && !cardCnt && !refCnt) return;   // 선수 필터 시 해당 없는 날 생략
+    html += `<div class="daytitle"><span class="d">${DAY[d].label}</span><span class="dt">${DAY[d].text}</span><span class="cnt">명단 확정 ${cardCnt}경기</span></div><div class="tl">${body}</div>`;
+  });
+  app.innerHTML = html || `<div class="empty">선택한 조건에 해당하는 경기가 없습니다.<br>다른 일차를 보거나 필터를 해제해 보세요.</div>`;
+  setLinks(state.day);
+}
+function setLinks(d){
+  const L = d ? (C.links || {})[String(d)] || {} : {};
+  const btns = [L.yt && `<a class="yt" href="${L.yt}" target="_blank" rel="noopener">▶ 유튜브 바로가기</a>`,
+                L.gogo && `<a class="go" href="${L.gogo}" target="_blank" rel="noopener">고고인라인 바로가기</a>`].filter(Boolean);
+  $("links").innerHTML = btns.join(""); $("links").hidden = !btns.length;
+  document.body.classList.toggle("haslinks", btns.length > 0);
+}
+
+route().catch(fail);
+</script>
+</body>
+</html>
